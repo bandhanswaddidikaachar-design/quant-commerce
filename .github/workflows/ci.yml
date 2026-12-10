@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quant-commerce-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  license-ee-firewall:
+    name: License / EE firewall + manifest
+    uses: quantrinitylab/quant-platform/.github/workflows/reusable-quant-ci.yml@93ca0b49ba09013b070c06d13e6bb9a41b1f5d1f
+    permissions:
+      contents: read
+    with:
+      repo_name: quant-commerce
+      working-directory: .
+      node-version: "24"
+      run-typecheck: false
+      run-tests: false
+      run-build: false
+
+  commerce-core-tests:
+    name: commerce-core tests & EE-strip firewall (node --test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout quant-commerce
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Enforce Medusa MIT CE EE-Strip License Firewall
+        run: node scripts/license-firewall.mjs
+
+      - name: Run commerce-core test suite
+        run: node --test services/commerce-core/tests/commerce-core.test.mjs
+
+      - name: Verify REPO_MANIFEST.json, ADR-031 boundary & integer money DDL
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const m = JSON.parse(fs.readFileSync("REPO_MANIFEST.json", "utf8"));
+            for (const key of ["schemaVersion", "name", "wave", "domains", "ports", "databases", "natsPrefix", "upstreams"]) {
+              if (!(key in m)) throw new Error(`REPO_MANIFEST.json missing required key: ${key}`);
+            }
+            const seen = new Set();
+            for (const [svc, port] of Object.entries(m.ports)) {
+              if (!Number.isInteger(port) || port <= 0 || port > 65535) throw new Error(`Invalid port for ${svc}: ${port}`);
+              if (seen.has(port)) throw new Error(`Duplicate port ${port} inside ${m.name}`);
+              seen.add(port);
+            }
+            const ddl = fs.readFileSync("db/001_commerce_schema.sql", "utf8");
+            if (!ddl.includes("CREATE SCHEMA IF NOT EXISTS quant_commerce")) {
+              throw new Error("db/001_commerce_schema.sql missing isolated quant_commerce schema");
+            }
+            if (/\b(FLOAT|DOUBLE|REAL|NUMERIC|DECIMAL)\b/i.test(ddl)) {
+              throw new Error("db/001_commerce_schema.sql must use integer BIGINT/INTEGER money columns only");
+            }
+            console.log(`Manifest & DDL verified: ${m.name} (${m.wave}) with ${seen.size} unique port(s).`);
+          '

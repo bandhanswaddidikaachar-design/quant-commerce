@@ -1,0 +1,17 @@
+{
+  "name": "quant-commerce",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QuantCommerce — Medusa MIT CE Commerce Engine with EE-Strip Firewall & QuantPay Integration (ADR-011, ADR-023, ADR-025, ADR-031)",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node services/commerce-core/src/index.mjs",
+    "test": "node --test services/commerce-core/tests/commerce-core.test.mjs",
+    "test:commerce-core": "node --test services/commerce-core/tests/commerce-core.test.mjs",
+    "test:license": "node scripts/license-firewall.mjs"
+  }
+}

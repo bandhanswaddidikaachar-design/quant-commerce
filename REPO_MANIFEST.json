@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "quant-commerce",
+  "wave": "W3",
+  "role": "QuantCommerce — Medusa MIT CE Commerce Engine with EE-Strip Firewall, Multi-Merchant Catalog, Atomic Inventory, Integer Paise + GST, QuantPay Settlement & QuantChat Mini-App/MCP Projection (ADR-011, ADR-023, ADR-025, ADR-031)",
+  "standalone": true,
+  "defaultBranch": "main",
+  "license": "MIT",
+  "adr": [
+    "ADR-011",
+    "ADR-023",
+    "ADR-024",
+    "ADR-025",
+    "ADR-031"
+  ],
+  "domains": [
+    "commerce.quantrinity.in"
+  ],
+  "ports": {
+    "commerce-core": 4330
+  },
+  "databases": [
+    "quant_commerce"
+  ],
+  "natsPrefix": "quant.commerce",
+  "mcpEndpoint": "/mcp",
+  "boundaries": {
+    "identity": "quant-mail/QuantID OIDC PKCE",
+    "payments": "quant-pay/QuantPay Core (zero PAN/CVV custody)",
+    "storage": "QuantStorage R2",
+    "consumerUiInsideQuantPlatform": false
+  },
+  "upstreams": [
+    {
+      "repo": "medusajs/medusa",
+      "license": "MIT",
+      "pattern": "pinned-lib",
+      "notes": "Medusa MIT Community Edition (CE) semantics only; Enterprise/Cloud modules, ee/, enterprise/, ENTERPRISE-LICENSE, and telemetry strictly excluded."
+    }
+  ]
+}

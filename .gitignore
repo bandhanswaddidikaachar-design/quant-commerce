@@ -1,0 +1,12 @@
+node_modules/
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+.env
+.env.*
+dist/
+build/
+coverage/
+artifacts/

@@ -1,0 +1,46 @@
+QuantCommerce (quantrinitylab/quant-commerce) — Third-Party Notices
+====================================================================
+
+Copyright (c) 2026 Quantrinity Labs
+
+This product is licensed under the MIT License (see LICENSE).
+It is built as a standalone repository, strictly outside quant-platform
+(ADR-031), and owns its commerce runtime, database schema, storefront
+projection, and MCP surface.
+
+Permissive Upstream Attribution (Medusa MIT CE Only)
+----------------------------------------------------
+1. Medusa Community Edition (medusajs/medusa)
+   - License: MIT (Community Edition ONLY)
+   - Repository: https://github.com/medusajs/medusa
+   - Scope: Commerce domain architecture, modular catalog, inventory, cart,
+     and order workflow semantics derived strictly from Medusa MIT CE.
+   - Explicit Enterprise Exclusion (ADR-023 / QBA-01):
+     This repository EXPLICITLY EXCLUDES all Medusa Enterprise Edition,
+     Medusa Cloud, proprietary, and telemetry packages/directories, including
+     but not limited to ENTERPRISE-LICENSE files, ee/ and enterprise/ paths,
+     @medusajs/enterprise*, @medusajs/cloud*, and @medusajs/telemetry.
+     Enforced fail-closed by scripts/license-firewall.mjs and CI.
+
+Runtime Dependencies (Zero External npm Packages — ADR-011)
+------------------------------------------------------------
+The services/commerce-core service has ZERO runtime npm dependencies and runs
+strictly on Node.js 24 built-in modules:
+  - node:http   (HTTP server)                        Node.js — MIT
+  - node:crypto (HMAC-SHA256 webhooks, SHA-256, UUID) Node.js — MIT
+  - node:sqlite (WAL persistence engine)             Node.js — MIT
+  - node:fs, node:path, node:url                     Node.js — MIT
+Node.js is Copyright Node.js contributors, licensed under the MIT License:
+https://github.com/nodejs/node/blob/main/LICENSE
+
+Permissive Infrastructure Sidecars (Planned / Compose Contracts)
+----------------------------------------------------------------
+  - PostgreSQL 17 (PostgreSQL License) — Primary relational store (db/001_commerce_schema.sql)
+  - Valkey 8 (BSD-3-Clause)            — Cache/session sidecar (Redis >= 7.4 banned)
+
+Consumed Spine Contracts (No Platform App Code Vendored)
+--------------------------------------------------------
+  - @quant/id-client   QuantID OIDC Authorization Code + PKCE & delegated scopes
+  - @quant/pay-sdk     QuantPay Payment Intent & HMAC Webhook settlement contract
+  - @quant/mcp-kit     ADR-025 scoped MCP + Consent Sheet contract
+  - @quant/events      NATS JetStream event envelopes (commerce.*)
