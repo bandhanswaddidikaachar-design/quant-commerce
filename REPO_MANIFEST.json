@@ -17,7 +17,7 @@
     "commerce.quantrinity.in"
   ],
   "ports": {
-    "commerce-core": 4330
+    "commerce-core": 4333
   },
   "databases": [
     "quant_commerce"

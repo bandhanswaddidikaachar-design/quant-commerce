@@ -43,7 +43,7 @@ npm run test:license
 # Run full commerce-core + firewall test suite (node --test)
 npm test
 
-# Start commerce-core HTTP server (default http://127.0.0.1:4330)
+# Start commerce-core HTTP server (default http://127.0.0.1:4333)
 npm start
 ```
 
@@ -51,7 +51,7 @@ npm start
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `QUANT_COMMERCE_PORT` | `4330` | HTTP server port |
+| `QUANT_COMMERCE_PORT` | `4333` | HTTP server port |
 | `QUANT_COMMERCE_BIND` | `127.0.0.1` | Bind address |
 | `QUANT_COMMERCE_DB_PATH` | `./data/quant-commerce.sqlite` | SQLite WAL database path |
 | `QUANT_PAY_WEBHOOK_SECRET` | Ephemeral dev CSPRNG secret | HMAC-SHA256 signing secret for `QuantPay-Signature` |

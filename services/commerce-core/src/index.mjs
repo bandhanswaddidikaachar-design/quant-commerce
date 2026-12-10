@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createCommerceServer } from "./server.mjs";
 
-const port = Number(process.env.QUANT_COMMERCE_PORT ?? 4330);
+const port = Number(process.env.QUANT_COMMERCE_PORT ?? 4333);
 const host = process.env.QUANT_COMMERCE_BIND ?? "127.0.0.1";
 
 const app = createCommerceServer();
