@@ -15,7 +15,7 @@ concurrency:
 jobs:
   license-ee-firewall:
     name: License / EE firewall + manifest
-    uses: bandhanswaddidikaachar-design/quant-platform/.github/workflows/reusable-quant-ci.yml@7d0bf169ff7e3e4a296a7130e25817a4e654f063
+    uses: bandhanswaddidikaachar-design/quant-platform/.github/workflows/reusable-quant-ci.yml@e4444e21ad623bc03bc7f4ba3970d0c1bf56c7c6
     permissions:
       contents: read
     with:
